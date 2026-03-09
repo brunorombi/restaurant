@@ -1,6 +1,6 @@
 import heroImage from "./assets/hero-image.jpg";
 
-export function home(content) {
+export const home = (content) => {
     const heroSection = hero();
     const featuresSection = features();
     const hoursSection = hours();
@@ -9,7 +9,7 @@ export function home(content) {
 }
 
 
-function hero() {
+const hero = () =>{
     const section = document.createElement("section");
     const container = document.createElement("div");
     const title = document.createElement("h1");
@@ -28,7 +28,7 @@ function hero() {
     return section;
 }
 
-function features() {
+const features = () => {
     const section = document.createElement("section");
     const title = document.createElement("h2");
     const container = document.createElement("div");
@@ -54,7 +54,7 @@ function features() {
         }
     ];
 
-    function createCard(icon, title, text) {
+    const createCard = (icon, title, text) =>  {
         const card = document.createElement("div");
 
         const iconElement = document.createElement("p");
@@ -80,7 +80,7 @@ function features() {
     return section;
 }
 
-function hours() {
+const hours = () => {
     const section = document.createElement("section");
     const container = document.createElement("div");
     const title = document.createElement("h2");
