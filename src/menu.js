@@ -1,4 +1,4 @@
-export const menu = (content) => {
+const menu = (content) => {
     const startersSection = starters();
     const dishesSection = dishes();
     const dessertsSection = desserts();
@@ -133,3 +133,4 @@ function createCard({ name, description, price, img }) {
     return card;
 }
 
+export default menu;

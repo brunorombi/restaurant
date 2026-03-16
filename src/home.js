@@ -1,6 +1,6 @@
 import heroImage from "./assets/hero-image.jpg";
 
-export const home = (content) => {
+const home = (content) => {
     const heroSection = hero();
     const featuresSection = features();
     const hoursSection = hours();
@@ -104,3 +104,5 @@ const hours = () => {
 
     return section;
 }
+
+export default home;
