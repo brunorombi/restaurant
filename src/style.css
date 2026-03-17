@@ -210,3 +210,67 @@ h2 {
   margin: 10px 0;
   line-height: 1.6;
 }
+
+/* Header styles */
+header {
+  background-color: var(--bg-light);
+  border-bottom: 1px solid #2a2a2a;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px;
+  margin: 0 auto;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  cursor: default;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+  color: var(--primary);
+}
+
+.nav-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--primary);
+  transition: 0.3s ease;
+}
+
+.nav-btn:hover::after {
+  width: 100%;
+}
+
+.nav-btn.active {
+  color: var(--primary);
+}

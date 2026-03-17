@@ -24,6 +24,8 @@ console.log(buttons);
 
 buttons.forEach(btn => {
     btn.addEventListener("click", () => {
+        buttons.forEach(btn => btn.classList.remove("active"));
         tagSwtiching(btn);
+        btn.classList.add("active");
     });
 });
