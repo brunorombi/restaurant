@@ -1,5 +1,6 @@
 import heroImage from "./assets/hero-image.jpg";
 
+
 const home = (content) => {
     const heroSection = hero();
     const featuresSection = features();
@@ -19,7 +20,7 @@ const hero = () =>{
     section.classList.add("hero-section");
     
     title.textContent = "Odin's Feast";
-    subtitle.textContent = "Food worthy of the gods";
+    subtitle.textContent = "Experience premium dining like never before";
     img.src = heroImage;
 
     container.append(title, subtitle, img);
@@ -38,19 +39,19 @@ const features = () => {
 
     const cardData = [
         {
-            icon: "ICONE1",
-            title: "TESTE1",
-            text: "teste1" 
+            icon: "🔥",
+            title: "Grilled Perfection",
+            text: "Expertly grilled meats with bold, smoky flavors that satisfy every craving." 
         },
         {
-            icon: "ICONE2",
-            title: "TESTE2",
-            text: "teste2" 
+            icon: "🍷",
+            title: "Premium Drinks",
+            text: "Carefully selected wines and handcrafted cocktails to elevate your experience." 
         },
         {
-            icon: "ICONE3",
-            title: "TESTE3",
-            text: "teste3" 
+            icon: "👨‍🍳",
+            title: "Master Chefs",
+            text: "Our chefs bring passion and creativity to every dish we serve." 
         }
     ];
 
@@ -90,7 +91,11 @@ const hours = () => {
 
     title.textContent = "Opening Hours";
 
-    const data = ["Monday – Friday: 11:00 – 22:00", "Saturday: 12:00 – 23:00", "Sunday: Closed"];
+    const data = [
+        "Mon – Fri: 11:00 AM – 10:00 PM",
+        "Saturday: 12:00 PM – 11:00 PM",
+        "Sunday: Closed"
+    ];
 
     data.forEach(itemText => {
         const listItem = document.createElement("li");
