@@ -1,136 +1,177 @@
+import bruschettaImg from "./assets/bruschetta.jpg";
+import capreseImg from "./assets/caprese.jpg";
+import garlicBreadImg from "./assets/garlic-bread.jpg";
+
+import pizzaImg from "./assets/margherita-pizza.jpg";
+import carbonaraImg from "./assets/carbonara.jpg";
+import lasagnaImg from "./assets/lasagna.jpg";
+import risottoImg from "./assets/risotto.jpg";
+
+import tiramisuImg from "./assets/tiramisu.jpg";
+import pannaCottaImg from "./assets/panna-cotta.jpg";
+import gelatoImg from "./assets/gelato.jpg";
+
+
 const menu = (content) => {
     const startersSection = starters();
     const dishesSection = dishes();
     const dessertsSection = desserts();
     
     content.append(startersSection, dishesSection, dessertsSection);
-}
+};
 
 const starters = () => {
-    const startersCards = document.createElement("section");
-    startersCards.classList.add("starters-cards");
+    const section = document.createElement("section");
+    section.classList.add("menu-section");
 
-    const starters = [
+    const title = document.createElement("h2");
+    title.textContent = "Starters";
+
+    const container = document.createElement("div");
+    container.classList.add("menu-container");
+
+    const startersData = [
         {
             name: "Bruschetta",
             description: "Toasted bread topped with fresh tomatoes, garlic, basil, and olive oil.",
             price: "$7",
-            img: "assets/bruschetta.jgp"
+            img: bruschettaImg
         },
         {
             name: "Caprese Salad",
             description: "Fresh mozzarella, tomatoes, basil, and balsamic glaze.",
             price: "$8",
-            img: "assets/caprese.jpg"
+            img: capreseImg
         },
         {
             name: "Garlic Bread",
             description: "Crispy bread with garlic butter, parsley, and parmesan cheese.",
             price: "$6",
-            img: "assets/garlic-bread.jpg"
+            img: garlicBreadImg
         }
     ];
 
-    starters.forEach(item => {
+    startersData.forEach(item => {
         const card = createCard(item);
-        startersCards.append(card);
-    })
+        container.appendChild(card);
+    });
 
-    return startersCards;
-}
-
+    section.append(title, container);
+    return section;
+};
 
 const dishes = () => {
-    const mainDishesCards = document.createElement("section");
-    mainDishesCards.classList.add("main-dishes-cards");
+    const section = document.createElement("section");
+    section.classList.add("menu-section");
 
-    const dishes = [
+    const title = document.createElement("h2");
+    title.textContent = "Main Dishes";
+
+    const container = document.createElement("div");
+    container.classList.add("menu-container");
+
+    const dishesData = [
         {
             name: "Margherita Pizza",
-            description: "Classic Pizza with tomato sauce, mozzarella, and fresh basil.",
+            description: "Classic pizza with tomato sauce, mozzarella, and fresh basil.",
             price: "$14",
-            img: "assets/margherita-pizza.jpg"
+            img: pizzaImg
         },
         {
             name: "Pasta Carbonara",
             description: "Creamy pasta with pancetta, egg yolk, parmesan, and black pepper.",
             price: "$16",
-            img: "assets/carbonara.jpg"
+            img: carbonaraImg
         },
         {
             name: "Lasagna",
             description: "Layers of pasta, beef ragu, ricotta cheese, and mozzarella.",
             price: "$17",
-            img: "assets/lasagna.jpg",
+            img: lasagnaImg
         },
         {
             name: "Mushroom Risotto",
-            description: "Creamy arborio rice cooked with mushrooms, parmesan, and herbs.",
+            description: "Creamy arborio rice cooked with mushrooms and parmesan.",
             price: "$15",
-            img: "assets/risotto.jpg"
+            img: risottoImg
         }
     ];
 
-    dishes.forEach(item => {
+    dishesData.forEach(item => {
         const card = createCard(item);
-        mainDishesCards.append(card);
+        container.appendChild(card);
     });
 
-    return mainDishesCards;
-}
+    section.append(title, container);
+    return section;
+};
+
 
 const desserts = () => {
-    const dessertsCards = document.createElement("section");
-    dessertsCards.classList.add("desserts-cards");
+    const section = document.createElement("section");
+    section.classList.add("menu-section");
 
-    const desserts = [
+    const title = document.createElement("h2");
+    title.textContent = "Desserts";
+
+    const container = document.createElement("div");
+    container.classList.add("menu-container");
+
+    const dessertsData = [
         {
             name: "Tiramisu",
             description: "Classic Italian dessert with mascarpone cream, coffee, and cocoa powder.",
             price: "$8",
-            img: "assets/tiramisu.jpg"
+            img: tiramisuImg
         },
         {
             name: "Panna Cotta",
             description: "Silky vanilla cream dessert topped with berry sauce.",
             price: "$7",
-            img: "assets/panna-cotta.jpg"
+            img: pannaCottaImg
         },
         {
             name: "Italian Gelato",
-            description: "Authentic Italian ice cream available in chocolate, vanilla, or pistachio.",
+            description: "Authentic Italian ice cream (chocolate, vanilla, or pistachio).",
             price: "$6",
-            img: "assets/gelato.jpg"
+            img: gelatoImg
         }
     ];
 
-    desserts.forEach(item => {
+    dessertsData.forEach(item => {
         const card = createCard(item);
-        dessertsCards.append(card);
+        container.appendChild(card);
     });
 
-    return dessertsCards;
-}
+    section.append(title, container);
+    return section;
+};
 
 function createCard({ name, description, price, img }) {
     const card = document.createElement("div");
-    card.classList.add("card");
+    card.classList.add("menu-card");
 
-    const cardTitle = document.createElement("h2");
-    cardTitle.textContent = name;
+    const image = document.createElement("img");
+    image.src = img;
+    image.alt = name;
 
-    const cardDescription = document.createElement("p");
-    cardDescription.textContent = description;
+    const content = document.createElement("div");
+    content.classList.add("menu-card-content");
 
-    const cardPrice = document.createElement("span");
-    cardPrice.textContent = price;
+    const title = document.createElement("h3");
+    title.textContent = name;
 
-    const cardImg = document.createElement("img");
-    cardImg.src = img;
+    const desc = document.createElement("p");
+    desc.textContent = description;
 
-    card.append(cardTitle, cardDescription, cardPrice, cardImg)
-    
+    const priceTag = document.createElement("span");
+    priceTag.textContent = price;
+
+    content.append(title, desc, priceTag);
+    card.append(image, content);
+
     return card;
 }
+
 
 export default menu;
