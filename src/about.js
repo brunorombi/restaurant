@@ -4,46 +4,58 @@ const about = (content) => {
     const contactSection = contact();
 
     content.append(storySection, locationSection, contactSection);
-}
+};
 
 const story = () => {
-    const storySection = document.createElement("section");
-    storySection.classList.add("story-section");
+    const section = document.createElement("section");
+    section.classList.add("about-section");
 
-    const h1 = document.createElement("h1");
-    h1.textContent = "Our Story";
+    const container = document.createElement("div");
+    container.classList.add("about-container");
 
-    const p = document.createElement("p");
-    p.textContent = `
-    Bella Napoli was founded in 1998 by the Rossi family
-    Inspired by traditional Italian recipes, our restaurant
-    focuses on fresh ingredients and authentic flavors.
+    const title = document.createElement("h2");
+    title.textContent = "Our Story";
 
-    For over 20 years we have served homemade pasta,
-    wood-fired pizzas, and classic Italian desserts
-    in a warm and welcoming atmosphere.`
+    const text = document.createElement("p");
+    text.textContent = `Bella Napoli was founded in 1998 by the Rossi family. Inspired by traditional Italian recipes, our restaurant focuses on fresh ingredients and authentic flavors. For over 20 years, we have served homemade pasta, wood-fired pizzas, and classic Italian desserts in a warm and welcoming atmosphere.`;
 
-    storySection.append(h1, p);
-    return storySection;
-}
+    container.append(title, text);
+    section.appendChild(container);
+
+    return section;
+};
 
 const location = () => {
-    const locationSection = document.createElement("section");
-    locationSection.classList.add("location-section");
+    const section = document.createElement("section");
+    section.classList.add("about-section");
 
-    const h2 = document.createElement("h2");
-    h2.textContent = "📍 123 Pasta Street";
+    const container = document.createElement("div");
+    container.classList.add("about-container");
 
-    const p = document.createElement("p");
-    p.textContent = "São Paulo, Brazil";
+    const title = document.createElement("h2");
+    title.textContent = "Location";
 
-    locationSection.append(h2, p);
-    return locationSection;
-}
+    const address = document.createElement("p");
+    address.textContent = "📍 123 Pasta Street";
+
+    const city = document.createElement("p");
+    city.textContent = "São Paulo, Brazil";
+
+    container.append(title, address, city);
+    section.appendChild(container);
+
+    return section;
+};
 
 const contact = () => {
-    const contactSection = document.createElement("section");
-    contactSection.classList.add("contact-section");
+    const section = document.createElement("section");
+    section.classList.add("about-section");
+
+    const container = document.createElement("div");
+    container.classList.add("about-container");
+
+    const title = document.createElement("h2");
+    title.textContent = "Contact";
 
     const phone = document.createElement("p");
     phone.textContent = "📞 (11) 1122-3344";
@@ -51,8 +63,11 @@ const contact = () => {
     const email = document.createElement("p");
     email.textContent = "✉ contact@bellanapoli.com";
 
-    contactSection.append(phone, email);
-    return contactSection;
-}
+    container.append(title, phone, email);
+    section.appendChild(container);
+
+    return section;
+};
+
 
 export default about;
